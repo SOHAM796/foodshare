@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Impact{% endblock %}
+{% block content %}
+<h2>Our community impact</h2>
+<section class="stats">
+  <div class="stat"><b>{{ s.meals }}</b><span>Meals rescued</span></div>
+  <div class="stat"><b>{{ s.kg }}</b><span>Kg food saved</span></div>
+  <div class="stat"><b>{{ s.co2 }}</b><span>Kg CO₂e avoided*</span></div>
+  <div class="stat"><b>{{ s.donors }}</b><span>Active donors</span></div>
+</section>
+<div class="card">
+  <h3>Meals rescued by category</h3>
+  {% set mx = (by_cat|map(attribute='meals')|max) if by_cat else 1 %}
+  {% for r in by_cat %}<div class="bar"><span>{{ r.category }}</span><div class="track"><div class="fill" style="--w: {{ (r.meals/mx*100)|round }}%"></div></div><em>{{ r.meals }}</em></div>
+  {% else %}<p class="empty">No rescued food yet — be the first!</p>{% endfor %}
+</div>
+<p class="muted">*Estimated at ~2.5 kg CO₂e avoided per kg of food kept out of landfill.</p>
+{% endblock %}

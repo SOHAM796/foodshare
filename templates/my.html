@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}My Activity{% endblock %}
+{% block content %}
+<h2>Food I have claimed</h2>
+{% if not claimed %}<p class="empty">Nothing claimed yet. <a href="{{ url_for('browse') }}">Find food</a></p>{% endif %}
+<div class="grid3">{% for i in claimed %}
+  <article class="card item"><span class="tag ok">Claimed</span><h3>{{ i.title }}</h3>
+    <ul class="meta"><li>📍 {{ i.location }}</li><li>⏰ Before {{ i.pickup_by.replace('T',' ') }}</li>
+    <li>👤 {{ i.donor_name }}</li><li>📞 {{ i.donor_phone or 'N/A' }}</li><li>✉️ {{ i.donor_email }}</li></ul></article>
+{% endfor %}</div>
+<h2>Food I have donated</h2>
+{% if not posted %}<p class="empty">No donations yet. <a href="{{ url_for('post') }}">List some food</a></p>{% endif %}
+<table class="table">{% if posted %}<tr><th>Item</th><th>Servings</th><th>Pickup before</th><th>Status</th><th></th></tr>{% endif %}
+{% for i in posted %}<tr><td>{{ i.title }}</td><td>{{ i.servings }}</td><td>{{ i.pickup_by.replace('T',' ') }}</td>
+<td>{% if i.status=='claimed' %}<span class="tag ok">Claimed by {{ i.claimer }} ({{ i.claimer_phone or 'no phone' }})</span>{% else %}<span class="tag">Available</span>{% endif %}</td>
+<td>{% if i.status=='available' %}<form method="post" action="{{ url_for('delete', lid=i.id) }}" data-confirm="Remove this listing?"><button class="btn small ghost">Remove</button></form>{% endif %}</td></tr>{% endfor %}</table>
+{% endblock %}

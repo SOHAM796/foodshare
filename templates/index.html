@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Good food should feed people, not landfills.</h1>
+  <p>FoodShare connects restaurants, bakeries, event caterers and households that have surplus food with NGOs and people who need it — before it goes to waste.</p>
+  <div class="cta"><a class="btn" href="{{ url_for('post') }}">Donate surplus food</a>
+  <a class="btn ghost" href="{{ url_for('browse') }}">Find food near me</a></div>
+</section>
+<section class="stats">
+  <div class="stat"><b data-count="{{ s.meals }}">{{ s.meals }}</b><span>Meals rescued</span></div>
+  <div class="stat"><b data-count="{{ s.kg }}">{{ s.kg }}</b><span>Kg food saved</span></div>
+  <div class="stat"><b data-count="{{ s.co2 }}">{{ s.co2 }}</b><span>Kg CO₂e avoided</span></div>
+  <div class="stat"><b data-count="{{ s.active }}">{{ s.active }}</b><span>Live listings now</span></div>
+</section>
+<section class="steps">
+  <h2>How it works</h2>
+  <div class="grid3">
+    <div class="card"><div class="ico">📝</div><h3>1. List</h3><p>Donors post what is left: quantity, location and the time until which it can be picked up.</p></div>
+    <div class="card"><div class="ico">🔎</div><h3>2. Discover</h3><p>NGOs and individuals search live listings by category or area.</p></div>
+    <div class="card"><div class="ico">🤝</div><h3>3. Claim &amp; collect</h3><p>One click claims the food and reveals the donor's contact to arrange the pickup.</p></div>
+  </div>
+</section>
+{% endblock %}

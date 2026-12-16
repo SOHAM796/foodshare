@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Donate Food{% endblock %}
+{% block content %}
+<form class="form card" method="post">
+  <h2>List surplus food</h2>
+  <label>What is it?<input name="title" value="{{ f.get('title','') }}" placeholder="e.g. Veg biryani – 40 boxes" required></label>
+  <div class="row">
+    <label>Category<select name="category">{% for c in categories %}<option {{ 'selected' if f.get('category')==c }}>{{ c }}</option>{% endfor %}</select></label>
+    <label>Servings (people it can feed)<input type="number" min="1" name="servings" value="{{ f.get('servings','') }}" required></label>
+    <label>Approx. weight (kg)<input type="number" min="0" step="0.1" name="weight_kg" value="{{ f.get('weight_kg','') }}"></label>
+  </div>
+  <label>Pickup address / area<input name="location" value="{{ f.get('location','') }}" required></label>
+  <label>Pick up before<input type="datetime-local" name="pickup_by" value="{{ f.get('pickup_by','') }}" required></label>
+  <label>Notes (packaging, allergens, veg/non-veg)<textarea name="description" rows="3">{{ f.get('description','') }}</textarea></label>
+  <button class="btn" type="submit">Publish listing</button>
+</form>
+{% endblock %}
